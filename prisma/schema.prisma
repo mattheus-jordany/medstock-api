@@ -1,0 +1,42 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ProductType {
+  VACCINE     // Vacina
+  MEDICINE    // Medicamento 
+  PILL        // Comprimido
+  SUPPLY      // Insumo
+}
+
+model Product {
+  id        String      @id @default(uuid())
+  name      String      @unique
+  type      ProductType
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  batches   Batch[]
+
+  @@map("products")
+}
+
+model Batch {
+  id              String   @id @default(uuid())
+  code            String   
+  expirationDate  DateTime @map("expiration_date") 
+  quantity        Int      
+  
+  productId       String   @map("product_id")
+  product         Product  @relation(fields: [productId], references: [id])
+
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("batches")
+}
