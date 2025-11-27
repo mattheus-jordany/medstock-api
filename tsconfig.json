@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    /* Configurações Básicas */
+    "target": "es2022",          
+    "lib": ["es2023"],            
+    "module": "NodeNext",         
+    "moduleResolution": "NodeNext", 
+    
+    /* Pastas */
+    "rootDir": "./src",           
+    "outDir": "./build",          
+    
+    /* Qualidade do Código */
+    "strict": true,              
+    "esModuleInterop": true,    
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true          
+  }
+}
